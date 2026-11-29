@@ -30,6 +30,8 @@ export function SalonNavbar() {
   const isHome = location.pathname === '/';
   const { isAdmin } = useAdminAuth();
   const { setIsEditing, content } = useCMS();
+  const phoneText = content.global?.phone ?? '713-524-2610';
+  const phoneDigits = String(phoneText).replace(/[^\d+]/g, '');
   const [loggedUser, setLoggedUser] = useState<any>(null);
 
   // ── Read nav links from CMS, fall back to defaults ──────────────────────────
@@ -174,14 +176,14 @@ export function SalonNavbar() {
               <Link to="/shop" className={`${textColor} hover:text-accent transition-colors`}>
                 <ShoppingBag className="w-5 h-5" />
               </Link>
-              <a href="tel:7135242610">
+              <a href={`tel:${phoneDigits}`}>
                 <Button
                   variant={scrolled || !isHome ? 'default' : 'hero'}
                   size="sm"
                   className="rounded-full px-6"
                 >
                   <Phone className="w-3.5 h-3.5 mr-2" />
-                  713-524-2610
+                  {phoneText}
                 </Button>
               </a>
               {loggedUser ? (
@@ -309,7 +311,7 @@ export function SalonNavbar() {
             </div>
 
             <div className="p-6 border-t border-black/5 space-y-4">
-              <a href="tel:17135242610" className="block">
+              <a href={`tel:${phoneDigits}`} className="block">
                 <Button variant="gold" className="w-full gap-2 h-14 text-base font-bold shadow-lg shadow-accent/20">
                   <PhoneCall className="w-5 h-5" /> Call Now
                 </Button>

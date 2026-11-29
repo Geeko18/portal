@@ -187,9 +187,9 @@ export function HeroSection() {
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <Users className="w-4 h-4 text-accent" />
-                <span className="font-display text-xl text-primary-foreground">2,400+</span>
+                <EditableText section="hero" field="clients_count" defaultText="2,400+" as="span" className="font-display text-xl text-primary-foreground" />
               </div>
-              <span className="font-body text-sm text-primary-foreground/60">Happy Clients</span>
+              <EditableText section="hero" field="clients_label" defaultText="Happy Clients" as="span" className="font-body text-sm text-primary-foreground/60" />
             </div>
           </motion.div>
         </div>

@@ -352,8 +352,8 @@ export function AcademySection() {
         {/* Instructors */}
         <div className={`max-w-3xl mx-auto mb-20 ${isVisible ? 'animate-reveal-up delay-200' : 'opacity-0'}`}>
           <div className="text-center mb-10">
-            <span className="font-body text-xs uppercase tracking-[0.2em] text-accent font-medium">Your Instructors</span>
-            <h3 className="font-display text-3xl font-light text-foreground mt-2">Learn from the best</h3>
+            <EditableText section="academy" field="instructors_badge" defaultText="Your Instructors" as="span" className="font-body text-xs uppercase tracking-[0.2em] text-accent font-medium" />
+            <EditableText section="academy" field="instructors_title" defaultText="Learn from the best" as="h3" className="font-display text-3xl font-light text-foreground mt-2" />
           </div>
           <div className="grid sm:grid-cols-2 gap-8">
             {instructors.map(inst => (
@@ -380,8 +380,8 @@ export function AcademySection() {
         {/* Testimonials */}
         <div className={`max-w-4xl mx-auto mb-20 ${isVisible ? 'animate-reveal-up delay-300' : 'opacity-0'}`}>
           <div className="text-center mb-10">
-            <span className="font-body text-xs uppercase tracking-[0.2em] text-accent font-medium">What Students Say</span>
-            <h3 className="font-display text-3xl font-light text-foreground mt-2">Real results from real stylists</h3>
+            <EditableText section="academy" field="reviews_badge" defaultText="What Students Say" as="span" className="font-body text-xs uppercase tracking-[0.2em] text-accent font-medium" />
+            <EditableText section="academy" field="reviews_title" defaultText="Real results from real stylists" as="h3" className="font-display text-3xl font-light text-foreground mt-2" />
           </div>
           <div className="grid md:grid-cols-3 gap-6">
             {testimonials.map((t, i) => (
@@ -400,7 +400,7 @@ export function AcademySection() {
         {/* Benefits */}
         <div className={`max-w-3xl mx-auto mb-20 ${isVisible ? 'animate-reveal-up delay-400' : 'opacity-0'}`}>
           <div className="bg-card rounded-2xl p-8 md:p-10 shadow-sm">
-            <h3 className="font-display text-2xl font-light text-foreground text-center mb-8">What's Included</h3>
+            <EditableText section="academy" field="included_title" defaultText="What's Included" as="h3" className="font-display text-2xl font-light text-foreground text-center mb-8" />
             <div className="grid sm:grid-cols-2 gap-4">
               {benefits.map(b => (
                 <div key={b} className="flex items-center gap-3">
