@@ -113,15 +113,13 @@ export function ExtensionsSection() {
 
         {/* Did you know callout */}
         <div className={`max-w-3xl mx-auto mb-16 text-center bg-cream rounded-2xl p-8 md:p-10 ${isVisible ? 'animate-reveal-up delay-300' : 'opacity-0'}`}>
-          <h3 className="font-display text-2xl md:text-3xl font-light text-foreground mb-3">Did you know?</h3>
-          <p className="font-body text-muted-foreground leading-relaxed max-w-lg mx-auto">
-            Some hair extensions can last 4 to 6 months depending on the type, your hair care routine, and how fast your hair grows.
-          </p>
+          <EditableText section="extensions" field="didyouknow_title" defaultText="Did you know?" as="h3" className="font-display text-2xl md:text-3xl font-light text-foreground mb-3" />
+          <EditableText section="extensions" field="didyouknow_text" defaultText="Some hair extensions can last 4 to 6 months depending on the type, your hair care routine, and how fast your hair grows." as="p" className="font-body text-muted-foreground leading-relaxed max-w-lg mx-auto" />
         </div>
 
         {/* Gallery */}
         <div className={`mb-16 ${isVisible ? 'animate-reveal-up delay-300' : 'opacity-0'}`}>
-          <h3 className="font-display text-2xl font-light text-foreground text-center mb-8">Extension Gallery</h3>
+          <EditableText section="extensions" field="gallery_title" defaultText="Extension Gallery" as="h3" className="font-display text-2xl font-light text-foreground text-center mb-8" />
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {visibleImages.map((img, i) => (
               <div
@@ -148,7 +146,7 @@ export function ExtensionsSection() {
 
         {/* FAQ Section */}
         <div className={`max-w-2xl mx-auto mb-12 ${isVisible ? 'animate-reveal-up delay-400' : 'opacity-0'}`}>
-          <h3 className="font-display text-2xl font-light text-foreground text-center mb-8">Extension Q&A</h3>
+          <EditableText section="extensions" field="qa_title" defaultText="Extension Q&amp;A" as="h3" className="font-display text-2xl font-light text-foreground text-center mb-8" />
           <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm">
             {faqs.map((faq) => (
               <FAQItem key={faq.q} q={faq.q} a={faq.a} />

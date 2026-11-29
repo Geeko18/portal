@@ -122,7 +122,7 @@ export function ContactSection() {
 
             {/* Contact Form */}
             <div className="bg-card rounded-2xl p-6 md:p-8 shadow-sm">
-              <h3 className="font-display text-xl font-medium text-foreground mb-6">Send Us a Message</h3>
+              <EditableText section="contact" field="form_title" defaultText="Send Us a Message" as="h3" className="font-display text-xl font-medium text-foreground mb-6" />
               {formSubmitted ? (
                 <div className="text-center py-8">
                   <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
@@ -189,8 +189,8 @@ export function ContactSection() {
               />
               <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/15 to-transparent" />
               <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p className="font-display text-2xl text-primary-foreground mb-2">A luxury salon experience in Houston</p>
-                <p className="font-body text-sm text-primary-foreground/80">Near Downtown, Montrose & River Oaks · By appointment and phone consultation</p>
+                <EditableText section="contact" field="image_title" defaultText="A luxury salon experience in Houston" as="p" className="font-display text-2xl text-primary-foreground mb-2" />
+                <EditableText section="contact" field="image_subtitle" defaultText="Near Downtown, Montrose &amp; River Oaks · By appointment and phone consultation" as="p" className="font-body text-sm text-primary-foreground/80" />
               </div>
             </div>
             <div className="rounded-2xl overflow-hidden shadow-lg mb-6 aspect-[4/3]">
