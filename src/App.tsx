@@ -3,38 +3,38 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import { useEffect } from "react";
+import { lazy, Suspense, useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { AdminAuthProvider } from "@/contexts/AdminAuthContext";
 import { AdminRoute } from "@/components/admin/AdminRoute";
 import { ErrorBoundary } from "@/components/ErrorBoundary";
 import Index from "./pages/Index.tsx";
-import AboutPage from "./pages/AboutPage.tsx";
-import BlogPage from "./pages/BlogPage.tsx";
-import BlogPostPage from "./pages/BlogPostPage.tsx";
-import ServicesPage from "./pages/ServicesPage.tsx";
-import ExtensionsPage from "./pages/ExtensionsPage.tsx";
-import HairLossPage from "./pages/HairLossPage.tsx";
-import ContactPage from "./pages/ContactPage.tsx";
-import AcademyPage from "./pages/AcademyPage.tsx";
-import CourseDetailPage from "./pages/CourseDetailPage.tsx";
-import ShopPage from "./pages/ShopPage.tsx";
-import NotFound from "./pages/NotFound.tsx";
-import ClientPortalPage from "./pages/ClientPortalPage.tsx";
-import AdminLogin from "./pages/admin/AdminLogin.tsx";
-import AdminLayout from "./pages/admin/AdminLayout.tsx";
-import AdminDashboard from "./pages/admin/AdminDashboard.tsx";
-import AdminCourses from "./pages/admin/AdminCourses.tsx";
-import AdminProducts from "./pages/admin/AdminProducts.tsx";
-import AdminContent from "./pages/admin/AdminContent.tsx";
-import AdminWaitlist from "./pages/admin/AdminWaitlist.tsx";
-import AdminMedia from "./pages/admin/AdminMedia.tsx";
-import AdminMessages from "./pages/admin/AdminMessages.tsx";
-import AdminAnalytics from "./pages/admin/AdminAnalytics.tsx";
-import AdminSettings from "./pages/admin/AdminSettings.tsx";
-import AdminBookings from "./pages/admin/AdminBookings.tsx";
-import AdminBlog from "./pages/admin/AdminBlog.tsx";
-import AdminForms from "./pages/admin/AdminForms.tsx";
+const AboutPage = lazy(() => import("./pages/AboutPage.tsx"));
+const BlogPage = lazy(() => import("./pages/BlogPage.tsx"));
+const BlogPostPage = lazy(() => import("./pages/BlogPostPage.tsx"));
+const ServicesPage = lazy(() => import("./pages/ServicesPage.tsx"));
+const ExtensionsPage = lazy(() => import("./pages/ExtensionsPage.tsx"));
+const HairLossPage = lazy(() => import("./pages/HairLossPage.tsx"));
+const ContactPage = lazy(() => import("./pages/ContactPage.tsx"));
+const AcademyPage = lazy(() => import("./pages/AcademyPage.tsx"));
+const CourseDetailPage = lazy(() => import("./pages/CourseDetailPage.tsx"));
+const ShopPage = lazy(() => import("./pages/ShopPage.tsx"));
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const ClientPortalPage = lazy(() => import("./pages/ClientPortalPage.tsx"));
+const AdminLogin = lazy(() => import("./pages/admin/AdminLogin.tsx"));
+const AdminLayout = lazy(() => import("./pages/admin/AdminLayout.tsx"));
+const AdminDashboard = lazy(() => import("./pages/admin/AdminDashboard.tsx"));
+const AdminCourses = lazy(() => import("./pages/admin/AdminCourses.tsx"));
+const AdminProducts = lazy(() => import("./pages/admin/AdminProducts.tsx"));
+const AdminContent = lazy(() => import("./pages/admin/AdminContent.tsx"));
+const AdminWaitlist = lazy(() => import("./pages/admin/AdminWaitlist.tsx"));
+const AdminMedia = lazy(() => import("./pages/admin/AdminMedia.tsx"));
+const AdminMessages = lazy(() => import("./pages/admin/AdminMessages.tsx"));
+const AdminAnalytics = lazy(() => import("./pages/admin/AdminAnalytics.tsx"));
+const AdminSettings = lazy(() => import("./pages/admin/AdminSettings.tsx"));
+const AdminBookings = lazy(() => import("./pages/admin/AdminBookings.tsx"));
+const AdminBlog = lazy(() => import("./pages/admin/AdminBlog.tsx"));
+const AdminForms = lazy(() => import("./pages/admin/AdminForms.tsx"));
 import { SmoothScroll } from "@/components/SmoothScroll";
 import { CustomCursor } from "@/components/CustomCursor";
 import { CMSProvider } from "@/contexts/CMSContext";
@@ -79,6 +79,7 @@ const App = () => (
             <MessengerChat />
             <NotificationManager />
             <ErrorBoundary>
+              <Suspense fallback={<div className="min-h-screen bg-background" />}>
               <Routes>
               {/* Public routes */}
             <Route path="/" element={<Index />} />
@@ -112,6 +113,7 @@ const App = () => (
             </Route>
             <Route path="*" element={<NotFound />} />
           </Routes>
+          </Suspense>
           </ErrorBoundary>
           </CMSProvider>
         </AdminAuthProvider>

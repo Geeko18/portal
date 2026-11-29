@@ -11,7 +11,6 @@ interface AdminAuthContextType {
   isAdmin: boolean;
   loading: boolean;
   signIn: (email: string, password: string) => Promise<{ error: string | null }>;
-  signUp: (email: string, password: string) => Promise<{ error: string | null }>;
   signOut: () => Promise<void>;
 }
 
@@ -20,7 +19,6 @@ const AdminAuthContext = createContext<AdminAuthContextType>({
   isAdmin: false,
   loading: true,
   signIn: async () => ({ error: null }),
-  signUp: async () => ({ error: null }),
   signOut: async () => {},
 });
 
@@ -34,49 +32,43 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const checkSession = async () => {
-      const { data: { session: supaSession } } = await supabase.auth.getSession();
-      const localSession = LocalDB.getSession();
-      
-      // If local session exists but no Supabase session (or vice versa), or if IDs don't match
-      if (!supaSession && localSession) {
-        await LocalDB.logout();
+    let active = true;
+
+    const applySession = async (session: { user: { id: string; email?: string } } | null) => {
+      if (!session) {
+        if (!active) return;
         setUser(null);
         setIsAdmin(false);
-      } else if (localSession) {
-        setUser(localSession.user);
-        setIsAdmin(localSession.isAdmin);
+        setLoading(false);
+        return;
       }
+      const admin = await LocalDB.checkIsAdmin(session.user.id);
+      if (!active) return;
+      setUser(admin ? { email: session.user.email ?? '' } : null);
+      setIsAdmin(admin);
       setLoading(false);
     };
 
-    checkSession();
+    supabase.auth.getSession().then(({ data: { session } }) => applySession(session));
 
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((event, session) => {
-      if (event === 'SIGNED_OUT') {
-        LocalDB.logout();
-        setUser(null);
-        setIsAdmin(false);
-      }
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      // Defer to avoid deadlocks inside the auth callback
+      setTimeout(() => applySession(session), 0);
     });
 
-    return () => subscription.unsubscribe();
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
   }, []);
 
   const signIn = async (email: string, password: string) => {
     const { data, error } = await LocalDB.login(email, password);
     if (error) return { error };
     
-    setUser(data.user);
+    setUser({ email: data.user.email ?? email });
     setIsAdmin(data.isAdmin);
     return { error: null };
-  };
-
-  const signUp = async (email: string, password: string) => {
-    const { error } = await LocalDB.signUp(email, password);
-    if (error) return { error };
-    // After signup, try to log them in automatically
-    return signIn(email, password);
   };
 
   const signOut = async () => {
@@ -86,7 +78,7 @@ export function AdminAuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AdminAuthContext.Provider value={{ user, isAdmin, loading, signIn, signUp, signOut }}>
+    <AdminAuthContext.Provider value={{ user, isAdmin, loading, signIn, signOut }}>
       {children}
     </AdminAuthContext.Provider>
   );

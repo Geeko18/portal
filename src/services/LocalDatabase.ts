@@ -514,28 +514,38 @@ export const LocalDB = {
       return { error: err.message || 'Registration error' };
     }
   },
+  // Admin status is NEVER trusted from the client: it is read from the
+  // user_roles table (protected by RLS) using the live Supabase session.
+  checkIsAdmin: async (userId: string): Promise<boolean> => {
+    const { data, error } = await supabase
+      .from('user_roles')
+      .select('role')
+      .eq('user_id', userId)
+      .eq('role', 'admin')
+      .maybeSingle();
+    return !error && !!data;
+  },
   login: async (email: string, pass: string) => {
     try {
       const { data, error } = await supabase.auth.signInWithPassword({
         email,
         password: pass,
       });
-      
+
       if (error) {
         return { data: null, error: error.message };
       }
-      
-      const session = { user: data.user, isAdmin: true, token: data.session.access_token };
-      localStorage.setItem(STORAGE_KEYS.AUTH, JSON.stringify(session));
-      
-      return { data: session, error: null };
+
+      const isAdmin = await LocalDB.checkIsAdmin(data.user.id);
+      if (!isAdmin) {
+        await supabase.auth.signOut();
+        return { data: null, error: 'Esta cuenta no tiene permisos de administrador.' };
+      }
+
+      return { data: { user: data.user, isAdmin }, error: null };
     } catch (err: any) {
       return { data: null, error: err.message || 'Connection error' };
     }
-  },
-  getSession: () => {
-    const data = localStorage.getItem(STORAGE_KEYS.AUTH);
-    return data ? JSON.parse(data) : null;
   },
   logout: async () => {
     try {
@@ -546,6 +556,6 @@ export const LocalDB = {
     } catch (err) {
       console.error('Error during logout:', err);
     }
-    localStorage.removeItem(STORAGE_KEYS.AUTH);
+    localStorage.removeItem(STORAGE_KEYS.AUTH); // legacy key cleanup
   }
 };

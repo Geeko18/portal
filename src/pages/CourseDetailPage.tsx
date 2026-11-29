@@ -167,7 +167,7 @@ const CourseDetailPage = () => {
       embedUrl = `https://player.vimeo.com/video/${id}?controls=0&title=0&byline=0&portrait=0&dnt=1&api=1`;
       isVimeo = true;
     } else {
-      return <video src={url} controls={false} className="w-full aspect-video rounded-3xl bg-black" onContextMenu={e => e.preventDefault()} onClick={(e) => { e.currentTarget.paused ? e.currentTarget.play() : e.currentTarget.pause() }} />;
+      return <video src={url} controls={false} className="w-full aspect-video rounded-3xl bg-black" onContextMenu={e => e.preventDefault()} onClick={(e) => { if (e.currentTarget.paused) { void e.currentTarget.play(); } else { e.currentTarget.pause(); } }} />;
     }
 
     const togglePlay = () => {
